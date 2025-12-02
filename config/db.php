@@ -1,8 +1,5 @@
 <?php
-$host = 'localhost';
-$dbname = 'eka_farma_company';
-$user = 'postgres';
-$password = '@Hakim296';
+require_once __DIR__ . "/config.local.php";
 
 $conn = pg_connect("host=$host dbname=$dbname user=$user password=$password");
 if (!$conn) {

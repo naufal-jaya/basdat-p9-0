@@ -1,4 +1,4 @@
-<br><hr>
+<br>
 <footer>
     <p>&copy; 2025 Eka Farma Company</p>
 </footer>

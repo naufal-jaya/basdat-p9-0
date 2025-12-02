@@ -1,0 +1,199 @@
+/* ============================
+   GLOBAL PAGE SETUP (Mirip dengan supplier.css)
+============================= */
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background: #f4f8ff;
+    margin: 0;
+    padding: 0;
+    color: #1a2e42;
+}
+
+/* Container Halaman */
+.page-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+/* HEADINGS */
+.page-container h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 28px;
+    color: #0a3d62;
+}
+
+.page-container h2 {
+    margin-top: 30px;
+    margin-bottom: 15px;
+    color: #0a3d62;
+}
+
+.page-container h3 {
+    color: #3b7ddd;
+    margin-bottom: 10px;
+}
+
+
+/* ============================
+   HEADER DETAIL (Ringkasan Transaksi)
+============================= */
+
+.transaction-header-box {
+    background: #f1f6ff;
+    border: 1px solid #cdd5e0;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+
+/* ============================
+   FORM STYLE (Lebih ringkas untuk detail)
+============================= */
+
+.detail-form-box {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+    margin-bottom: 30px;
+}
+
+.detail-form-box label {
+    font-weight: 600;
+    margin-right: 10px;
+    display: inline-block; /* Agar sejajar */
+}
+
+.detail-form-box input[type="number"],
+.detail-form-box select {
+    padding: 8px 10px;
+    border: 1px solid #cdd5e0;
+    border-radius: 6px;
+    margin-right: 15px;
+    font-size: 14px;
+    width: auto; /* Agar tidak 100% */
+}
+
+/* Container untuk input sejajar */
+.form-inline-group {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 15px;
+}
+.form-inline-group > div {
+    display: flex;
+    align-items: center;
+}
+
+/* Button Group (untuk form edit) */
+.button-group-detail {
+    margin-top: 15px;
+}
+
+/* ============================
+   TABLE STYLE (Mirip dengan supplier.css)
+============================= */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+table thead {
+    background: linear-gradient(135deg, #3b7ddd, #5596ff);
+    color: white;
+}
+
+table th, table td {
+    padding: 12px 15px;
+    font-size: 14px;
+    border: 1px solid #cdd5e0;
+}
+table th {
+    border-top: none;
+}
+
+table tbody tr:nth-child(odd) {
+    background: white;
+}
+
+table tbody tr:nth-child(even) {
+    background: #f1f6ff;
+}
+
+table tbody tr:hover {
+    background: #e7efff;
+    cursor: pointer;
+}
+
+
+/* ============================
+   BUTTONS (Menggunakan class yang sudah ada)
+============================= */
+
+.btn {
+    display: inline-block;
+    padding: 8px 15px; /* Sedikit lebih kecil dari form utama */
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: .25s;
+    border: none;
+    cursor: pointer;
+    margin-right: 5px; 
+}
+
+/* Tombol Submit */
+button[type="submit"][name*="detail"],
+.btn-submit { /* Selector umum untuk tombol submit/update di detail */
+    background: #3b7ddd;
+    color: white;
+}
+button[type="submit"][name*="detail"]:hover,
+.btn-submit:hover {
+    background: #1b5fcc;
+}
+
+/* Tombol Edit */
+.btn-edit {
+    background: #ffc107;
+    color: #333;
+}
+
+/* Tombol Delete */
+.btn-delete {
+    background: #e63946;
+    color: white;
+}
+
+/* Tombol Back */
+.btn-back { /* Tombol kembali di bawah tabel */
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 18px;
+    background: #cdd5e0;
+    color: #1a2e42;
+    font-weight: 600;
+    border-radius: 8px;
+}
+.btn-back:hover {
+    background: #aebacd;
+}

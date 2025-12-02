@@ -1,0 +1,157 @@
+/* ===== GLOBAL RESET ===== */
+* {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+}
+
+body {
+      min-height: 100vh; 
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(135deg, #e3f2ff, #f8fbff);
+      overflow-x: hidden;
+}
+
+/* ===== WAVE EFFECT (TOP) ===== */
+.wave-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+      z-index: -1;
+}
+
+.wave-top svg {
+      position: relative;
+      display: block;
+      width: calc(150% + 1.3px);
+      height: 150px;
+}
+
+.wave-top .shape-fill {
+      fill: #4e8cff;
+}
+
+/* ===== BUBBLE ANIMATION ===== */
+.bubbles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: -1;
+}
+
+.bubbles span {
+      position: absolute;
+      bottom: -100px;
+      width: 20px;
+      height: 20px;
+      background: rgba(255, 255, 255, 0.35);
+      border-radius: 50%;
+      animation: bubble 10s infinite ease-in;
+}
+
+.bubbles span:nth-child(1) { left: 10%; animation-duration: 12s; width: 30px; height: 30px; }
+.bubbles span:nth-child(2) { left: 25%; animation-duration: 10s; }
+.bubbles span:nth-child(3) { left: 40%; animation-duration: 14s; width: 25px; height: 25px; }
+.bubbles span:nth-child(4) { left: 60%; animation-duration: 11s; }
+.bubbles span:nth-child(5) { left: 75%; animation-duration: 13s; width: 35px; height: 35px; }
+
+@keyframes bubble {
+      0% {
+            transform: translateY(0) scale(1);
+            opacity: 0.6;
+      }
+      100% {
+            transform: translateY(-800px) scale(1.4);
+            opacity: 0;
+      }
+}
+
+/* ===== MAIN CONTAINER ===== */
+.container {
+      flex: 1; 
+      max-width: 800px;
+      margin: 140px auto 0;
+      padding: 40px;
+      text-align: center;
+      padding-bottom: 100px; 
+}
+
+h1 {
+      font-size: 42px;
+      color: #2a4d8f;
+      font-weight: 700;
+      letter-spacing: 1px;
+}
+
+h3 {
+      margin-top: 8px;
+      font-size: 20px;
+      color: #555;
+}
+
+.menu-title {
+      margin-top: 40px;
+      font-size: 22px;
+      font-weight: bold;
+      color: #2a4d8f;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+}
+
+/* ===== MENU BOX ===== */
+.menu {
+      margin-top: 30px;
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 20px;
+}
+
+.menu li a {
+      display: block;
+      padding: 18px;
+      background: #ffffff;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #1d3a6b;
+      text-decoration: none;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+      transition: 0.3s ease;
+}
+
+.menu li a:hover {
+      transform: translateY(-8px);
+      background: #4e8cff;
+      color: white;
+      box-shadow: 0 10px 22px rgba(78,140,255,0.4);
+}
+
+/* ===== WAVE BOTTOM ===== */
+.wave-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+      z-index: -1;
+}
+
+.wave-bottom svg {
+      width: calc(150% + 1.3px);
+      height: 180px;
+}
+
+.wave-bottom .shape-fill {
+      fill: #6ea8ff;
+}

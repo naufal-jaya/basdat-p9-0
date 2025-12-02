@@ -1,0 +1,260 @@
+/* ============================
+   GLOBAL PAGE SETUP
+============================= */
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background: #f4f8ff;
+    margin: 0;
+    padding: 0;
+    color: #1a2e42;
+}
+
+/* Container Halaman */
+.page-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+
+/* ============================
+   HEADINGS
+============================= */
+
+.page-container h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 28px;
+    color: #0a3d62;
+}
+
+.page-container h2 {
+    margin-bottom: 20px;
+    color: #0a3d62;
+}
+
+
+/* ============================
+   TABLE STYLE (FIXED)
+============================= */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Header Table: Hanya menarget thead */
+table thead {
+    background: linear-gradient(135deg, #3b7ddd, #5596ff);
+    color: white;
+}
+
+table th, table td {
+    padding: 12px 15px;
+    font-size: 14px;
+    border: 1px solid #cdd5e0;
+}
+table th {
+    border-top: none;
+}
+
+/* Baris Ganjil (ODD) - Baris S001 adalah yang pertama (ODD) */
+/* Pastikan baris data ganjil memiliki latar belakang putih (atau default) */
+table tbody tr:nth-child(odd) {
+    background: white;
+}
+
+/* Baris Genap (EVEN) */
+table tbody tr:nth-child(even) {
+    background: #f1f6ff;
+}
+
+/* Efek Hover */
+table tbody tr:hover {
+    background: #e7efff;
+    cursor: pointer;
+}
+
+
+/* ============================
+   BUTTONS
+============================= */
+
+.btn,
+.btn-primary, 
+.btn-secondary, 
+.btn-submit,
+a[href*="edit="], 
+a[href*="delete="] 
+{
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: .25s;
+    border: none;
+    cursor: pointer;
+    margin-right: 5px; 
+}
+
+/* Submit Button */
+button[type="submit"][name="submit"],
+.btn-submit
+{
+    background: #3b7ddd;
+    color: white;
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    margin-top: 15px;
+    display: block; 
+}
+button[type="submit"][name="submit"]:hover,
+.btn-submit:hover {
+    background: #1b5fcc;
+}
+
+/* Cancel/Back Button */
+.btn-secondary,
+.btn-back {
+    display: inline-block;
+    background: #cdd5e0;
+    color: #1a2e42;
+    text-align: center;
+    margin-top: 10px;
+}
+.btn-secondary:hover,
+.btn-back:hover {
+    background: #aebacd;
+}
+
+/* Edit button di tabel */
+a[href*="edit="] {
+    background: #ffc107;
+    color: #333;
+}
+a[href*="edit="]:hover {
+    background: #e0a800;
+}
+
+/* Delete button di tabel */
+a[href*="delete="] {
+    background: #e63946;
+    color: white;
+}
+a[href*="delete="]:hover {
+    background: #cc2c39;
+}
+
+
+/* ============================
+   FORM STYLE
+============================= */
+
+/* Form Input & Edit */
+form:not(.styled-form), 
+.styled-form, 
+.form-box {
+    max-width: 600px;
+    margin: auto;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+    margin-bottom: 30px; 
+}
+
+/* Kontainer div di form input */
+form > div,
+.form-group {
+    margin-bottom: 15px;
+}
+
+
+label {
+    font-weight: 600;
+    margin-bottom: 5px;
+    display: block;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cdd5e0;
+    border-radius: 8px;
+    margin-bottom: 5px; 
+    font-size: 14px;
+    transition: .25s;
+    box-sizing: border-box; 
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #3b7ddd;
+    box-shadow: 0 0 0 3px rgba(59,125,221,0.25);
+}
+
+/* Gaya untuk form edit, agar tombol Update dan Cancel sejajar */
+.button-group {
+    display: flex;
+    gap: 10px; 
+    margin-top: 20px;
+}
+.button-group button, .button-group a {
+    flex-grow: 1; 
+    text-align: center;
+}
+.button-group .btn-secondary {
+    margin-top: 0; 
+}
+
+
+/* ============================
+   RESPONSIVE
+============================= */
+
+@media (max-width: 768px) {
+    .page-container {
+        margin: 20px;
+        padding: 20px;
+    }
+
+    table th, table td {
+        padding: 10px 8px;
+        font-size: 13px;
+    }
+
+    .btn,
+    .btn-primary,
+    .btn-secondary,
+    a[href*="edit="],
+    a[href*="delete="] {
+        padding: 8px 14px;
+        font-size: 13px;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+}
