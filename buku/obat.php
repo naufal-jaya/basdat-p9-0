@@ -126,25 +126,47 @@ if (isset($_GET['delete'])) {
       FORM INPUT (CREATE)
       ======================== -->
             <h2>Add New Drug</h2>
+            <button onclick="toggleForm()" class="btn btn-submit" style="margin-bottom: 20px;">
+                  + Add New Drug
+            </button>
 
-            <form method="POST" action="" class="form-box">
-                  <label for="id">Drug ID:</label>
-                  <input type="text" id="id" name="id" required>
+            <div id="addForm" style="display: none;">
 
-                  <label for="nama">Drug Name:</label>
-                  <input type="text" id="nama" name="nama" required>
+                  <form method="POST" action="" class="form-box">
+                        <label for="id">Drug ID:</label>
+                        <input type="text" id="id" name="id" required>
 
-                  <label for="harga_beli">Purchase Price:</label>
-                  <input type="number" id="harga_beli" name="harga_beli" required min="0">
+                        <label for="nama">Drug Name:</label>
+                        <input type="text" id="nama" name="nama" required>
 
-                  <label for="harga_jual">Selling Price:</label>
-                  <input type="number" id="harga_jual" name="harga_jual" required min="0">
+                        <label for="harga_beli">Purchase Price:</label>
+                        <input type="number" id="harga_beli" name="harga_beli" required min="0">
 
-                  <label for="tanggal_kadaluwarsa">Expired Date:</label>
-                  <input type="date" id="tanggal_kadaluwarsa" name="tanggal_kadaluwarsa" required>
+                        <label for="harga_jual">Selling Price:</label>
+                        <input type="number" id="harga_jual" name="harga_jual" required min="0">
 
-                  <button type="submit" name="submit" class="btn btn-submit">Submit</button>
-            </form>
+                        <label for="tanggal_kadaluwarsa">Expired Date:</label>
+                        <input type="date" id="tanggal_kadaluwarsa" name="tanggal_kadaluwarsa" required>
+
+                        <button type="submit" name="submit" class="btn btn-submit">Submit</button>
+
+                        <button type="button" onclick="toggleForm()" class="btn " style="margin-left: 1px;">Cancel</button>
+                  </form>
+            </div>
+
+            <script>
+                  function toggleForm() {
+                        var form = document.getElementById("addForm");
+
+                        // Cek jika form sedang sembunyi (none), maka tampilkan (block)
+                        if (form.style.display === "none") {
+                              form.style.display = "block";
+                        } else {
+                              // Jika sedang tampil, maka sembunyikan
+                              form.style.display = "none";
+                        }
+                  }
+            </script>
 
 
 
@@ -242,7 +264,7 @@ if (isset($_GET['delete'])) {
 
                   </table>
             </div>
-
+            <a href="index.php" class="btn-back">← Back to Home</a>
       </div>
 
 </body>

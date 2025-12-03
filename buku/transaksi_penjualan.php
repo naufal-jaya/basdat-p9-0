@@ -93,25 +93,43 @@ if (isset($_GET['delete'])) {
             <h1>Sales Transactions</h1>
 
             <h2>Create New Transaction</h2>
-            <form method="POST" action="" class="form-box">
-                  <div>
-                        <label for="id">Sales ID:</label>
-                        <input type="text" name="id" required>
-                  </div>
-                  <div>
-                        <label for="id_pegawai">Employee:</label>
-                        <select name="id_pegawai" required>
-                              <option value="">-- select employee --</option>
+            <button onclick="toggleForm()" class="btn btn-submit" style="margin-bottom: 20px;">
+                  + Create New Transaction
+            </button>
+            <div id="addForm" style="display: none;">
+                  <form method="POST" action="" class="form-box">
+                        <div>
+                              <label for="id">Sales ID:</label>
+                              <input type="text" name="id" required>
+                        </div>
+                        <div>
+                              <label for="id_pegawai">Employee:</label>
+                              <select name="id_pegawai" required>
+                                    <option value="">-- select employee --</option>
 
-                              <?php while ($p = pg_fetch_assoc($pegawai_submit)) : ?>
-                                    <option value="<?= $p['id'] ?>">
-                                          <?= htmlspecialchars($p['nama']) ?> (<?= htmlspecialchars($p['id']) ?>)
-                                    </option>
-                              <?php endwhile; ?>
-                        </select>
-                  </div>
-                  <button type="submit" name="submit" class="btn btn-submit">Create Transaction</button>
-            </form>
+                                    <?php while ($p = pg_fetch_assoc($pegawai_submit)) : ?>
+                                          <option value="<?= $p['id'] ?>">
+                                                <?= htmlspecialchars($p['nama']) ?> (<?= htmlspecialchars($p['id']) ?>)
+                                          </option>
+                                    <?php endwhile; ?>
+                              </select>
+                        </div>
+                        <button type="submit" name="submit" class="btn btn-submit">Create Transaction</button>
+                  </form>
+            </div>
+            <script>
+                  function toggleForm() {
+                        var form = document.getElementById("addForm");
+
+                        // Cek jika form sedang sembunyi (none), maka tampilkan (block)
+                        if (form.style.display === "none") {
+                              form.style.display = "block";
+                        } else {
+                              // Jika sedang tampil, maka sembunyikan
+                              form.style.display = "none";
+                        }
+                  }
+            </script>
 
             <?php if ($edit_data): ?>
                   <h2>Edit Transaction (ID: <?= $edit_data['id'] ?>)</h2>
@@ -134,20 +152,20 @@ if (isset($_GET['delete'])) {
 
                               </select>
                         </div>
-                        
+
                         <div class="button-group">
-                             <button type="submit" name="update" class="btn btn-submit">Update</button>
-                             <a href="transaksi_penjualan.php" class="btn btn-back">Cancel</a>
+                              <button type="submit" name="update" class="btn btn-submit">Update</button>
+                              <a href="transaksi_penjualan.php" class="btn btn-back">Cancel</a>
                         </div>
                   </form>
             <?php endif; ?>
 
             <h2>Sales Transactions List</h2>
-            
+
             <div class="table-wrapper">
                   <?php
                   $tj_result = pg_query($conn, "SELECT * FROM transaksi_penjualan ORDER BY id ASC");
-                  
+
                   if (!$tj_result) {
                         // Tampilkan pesan error di dalam tabel yang konsisten
                         echo "<table><tr><td colspan='4' style='color:red;'>QUERY FAILED: " . pg_last_error($conn) . "</td></tr></table>";
@@ -181,7 +199,10 @@ if (isset($_GET['delete'])) {
                         echo "</tbody></table>";
                   }
                   ?>
-            </div> </div> </body>
+            </div>
+            <a href="index.php" class="btn-back">← Back to Home</a>
+      </div>
+</body>
 
 </html>
 

@@ -80,25 +80,43 @@ if (isset($_GET['delete'])) {
             FORM INPUT (CREATE)
             ========================== -->
             <h2>Add New Employee</h2>
+            <button onclick="toggleForm()" class="btn btn-submit" style="margin-bottom: 20px;">
+                  + Add New Employee
+            </button>
+            <div id="addForm" style="display: none;">
+                  <form method="POST" action="" class="form-box">
 
-            <form method="POST" action="" class="form-box">
+                        <label>Employee ID:</label>
+                        <input type="text" name="id" required>
 
-                  <label>Employee ID:</label>
-                  <input type="text" name="id" required>
+                        <label>Employee Name:</label>
+                        <input type="text" name="nama" required>
 
-                  <label>Employee Name:</label>
-                  <input type="text" name="nama" required>
+                        <label>Address:</label>
+                        <input type="text" name="alamat" required>
 
-                  <label>Address:</label>
-                  <input type="text" name="alamat" required>
+                        <label>Phone:</label>
+                        <input type="text" name="no_telp" required>
 
-                  <label>Phone:</label>
-                  <input type="text" name="no_telp" required>
+                        <button type="submit" name="submit" class="btn btn-submit">Submit</button>
+                        <button type="button" onclick="toggleForm()" class="btn " style="margin-left: 1px;">Cancel</button>
+                        <button type="button" onclick="toggleForm()" class="btn " style="margin-left: 1px;">Cancel</button>
+                  </form>
+            </div>
 
-                  <button type="submit" name="submit" class="btn btn-submit">Submit</button>
+            <script>
+                  function toggleForm() {
+                        var form = document.getElementById("addForm");
 
-            </form>
-
+                        // Cek jika form sedang sembunyi (none), maka tampilkan (block)
+                        if (form.style.display === "none") {
+                              form.style.display = "block";
+                        } else {
+                              // Jika sedang tampil, maka sembunyikan
+                              form.style.display = "none";
+                        }
+                  }
+            </script>
 
 
             <!-- =========================
@@ -177,7 +195,7 @@ if (isset($_GET['delete'])) {
 
                   </table>
             </div>
-
+            <a href="index.php" class="btn-back">← Back to Home</a>
       </div>
 
 </body>

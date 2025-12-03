@@ -187,6 +187,10 @@ if (isset($_GET['delete'])) {
             <h1>Supplier Management</h1>
             <h2>Add New Supplier</h2>
 
+            <button onclick="toggleForm()" class="btn btn-submit" style="margin-bottom: 20px;">
+                  + Add New Supplier
+            </button>
+            <div id="addForm" style="display: none;">
             <form method="POST" action="" class="form-box">
                   <div>
                         <label for="id">Supplier ID:</label>
@@ -236,7 +240,23 @@ if (isset($_GET['delete'])) {
                   </div>
 
                   <button type="submit" name="submit" class="btn btn-submit">Submit</button>
+
+                  <button type="button" onclick="toggleForm()" class="btn " style="margin-left: 1px;">Cancel</button>
             </form>
+            </div>
+            <script>
+                  function toggleForm() {
+                        var form = document.getElementById("addForm");
+
+                        // Cek jika form sedang sembunyi (none), maka tampilkan (block)
+                        if (form.style.display === "none") {
+                              form.style.display = "block";
+                        } else {
+                              // Jika sedang tampil, maka sembunyikan
+                              form.style.display = "none";
+                        }
+                  }
+            </script>
 
             <script>
                   function showFields() {
@@ -406,6 +426,7 @@ if (isset($_GET['delete'])) {
                         </tbody>
                   </table>
             </div>
+            <a href="index.php" class="btn-back">← Back to Home</a>
       </div>
 </body>
 
