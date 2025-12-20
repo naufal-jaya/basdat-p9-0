@@ -116,7 +116,7 @@ $q_obat = pg_query($conn, "SELECT id, nama FROM obat ORDER BY nama");
 <head>
       <title>Purchase Details <?= $id_pembelian ?></title>
       <link rel="stylesheet" href="../style/detail.css">
-      </head>
+</head>
 
 <body>
       <div class="page-container">
@@ -162,7 +162,7 @@ $q_obat = pg_query($conn, "SELECT id, nama FROM obat ORDER BY nama");
                   <form method="POST" class="detail-form-box">
 
                         <input type="hidden" name="id_obat_lama" value="<?= $edit_detail_data['id_obat'] ?>">
-                        
+
                         <div class="form-inline-group">
                               <div>
                                     <label>Drug:</label>
@@ -192,15 +192,16 @@ $q_obat = pg_query($conn, "SELECT id, nama FROM obat ORDER BY nama");
             <?php endif; ?>
 
             <h2>List Detail Transaksi</h2>
-            
+
             <div class="table-wrapper">
                   <?php
                   // FIX: Mengubah o.harga_jual menjadi o.harga_beli untuk Purchase Details
-                  $db_result = pg_query_params($conn, 
-                      "SELECT d.*, o.nama AS obat_nama, o.harga_beli AS harga_unit FROM detail_pembelian d JOIN obat o ON o.id = d.id_obat WHERE id_pembelian=$1 ORDER BY d.id_obat ASC", 
-                      array($id_pembelian)
+                  $db_result = pg_query_params(
+                        $conn,
+                        "SELECT d.*, o.nama AS obat_nama, o.harga_beli AS harga_unit FROM detail_pembelian d JOIN obat o ON o.id = d.id_obat WHERE id_pembelian=$1 ORDER BY d.id_obat ASC",
+                        array($id_pembelian)
                   );
-                  
+
                   if (!$db_result) {
                         echo "<table><tr><td colspan='6' style='color:red;'>QUERY GAGAL: " . pg_last_error($conn) . "</td></tr></table>";
                   } else {
@@ -219,7 +220,8 @@ $q_obat = pg_query($conn, "SELECT id, nama FROM obat ORDER BY nama");
                                     <td>{$d['id_obat']}</td>
                                     <td>{$d['obat_nama']}</td>
                                     <td>{$d['jumlah_barang']}</td>
-                                    <td>Rp{$d['harga_unit']},00</td> <td>Rp{$d['total_biaya']},00</td>
+                                    <td>Rp{$d['harga_unit']},00</td> 
+                                    <td>Rp{$d['total_biaya']},00</td>
                                     <td>
                                           <a href='?id=" . urlencode($id_pembelian) . "&edit_detail=" . urlencode($d['id_obat']) . "' class='btn btn-edit'>Edit</a> 
                                           <a href='?id=" . urlencode($id_pembelian) . "&delete_detail=" . urlencode($d['id_obat']) . "' 
@@ -232,7 +234,8 @@ $q_obat = pg_query($conn, "SELECT id, nama FROM obat ORDER BY nama");
                   }
                   ?>
             </div> <a href="transaksi_pembelian.php" class="btn-back">← Back to Transactions</a>
-      </div> </body>
+      </div>
+</body>
 
 </html>
 

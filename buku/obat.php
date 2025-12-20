@@ -229,6 +229,7 @@ if (isset($_GET['delete'])) {
                                     <th>Selling Price</th>
                                     <th>Quantity</th>
                                     <th>Expired Date</th>
+                                    <th>Status</th>
                                     <th>Action</th>
                               </tr>
                         </thead>
@@ -237,7 +238,7 @@ if (isset($_GET['delete'])) {
                               <?php
                               $stok_result = pg_query(
                                     $conn,
-                                    "SELECT o.id, o.nama, o.harga_beli, o.harga_jual, s.jumlah, o.tanggal_kadaluwarsa FROM obat o LEFT JOIN stock s ON o.id = s.id_obat ORDER BY o.id"
+                                    "SELECT v.id, v.nama, o.harga_beli, o.harga_jual, s.jumlah, v.tanggal_kadaluwarsa, v.status_obat FROM view_status_obat v JOIN obat o ON v.id = o.id LEFT JOIN stock s ON v.id = s.id_obat ORDER BY v.id"
                               );
 
                               while ($row = pg_fetch_assoc($stok_result)):
@@ -249,7 +250,18 @@ if (isset($_GET['delete'])) {
                                           <td>Rp<?= $row['harga_jual'] ?></td>
                                           <td><?= $row['jumlah'] ?></td>
                                           <td><?= $row['tanggal_kadaluwarsa'] ?></td>
-
+                                          <td>
+                                                <?php
+                                                $status = $row['status_obat'];
+                                                if ($status === 'EXPIRED') {
+                                                      echo "<span style='color:red;font-weight:bold;'>EXPIRED</span>";
+                                                } elseif ($status === 'NEAR_EXPIRED') {
+                                                      echo "<span style='color:orange;font-weight:bold;'>NEAR EXPIRED</span>";
+                                                } else {
+                                                      echo "<span style='color:green;'>SAFE</span>";
+                                                }
+                                                ?>
+                                          </td>
                                           <td>
                                                 <a href="?edit=<?= urlencode($row['id']) ?>" class="btn btn-edit">Edit</a>
                                                 <a href="?delete=<?= urlencode($row['id']) ?>"

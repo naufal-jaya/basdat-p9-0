@@ -1,4 +1,7 @@
 <?php
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+
 include "../layout/header.php";
 include "../config/db.php";
 
@@ -18,19 +21,20 @@ if (!$transaksi) die("Transaction not found.");
 // ===========================================
 // 1. Create Detail Penjualan
 // ===========================================
+
 if (isset($_POST['submit_detail'])) {
       $id_obat = $_POST['id_obat'];
       $jumlah_barang = intval($_POST['jumlah']);
 
       // Cek stok sebelum menambahkan
-      $cek_stok = pg_query_params($conn, "SELECT stok FROM obat WHERE id = $1", array($id_obat));
+      $cek_stok = pg_query_params($conn, "SELECT jumlah FROM stock WHERE id_obat = $1", array($id_obat));
       $stok_obat = pg_fetch_assoc($cek_stok);
       if (!$stok_obat) {
             echo "<script>alert('Medicine not found.'); window.location='detail_penjualan.php?id=$id_penjualan';</script>";
             exit;
       }
-      if ($stok_obat['stok'] < $jumlah_barang) {
-            echo "<script>alert('Insufficient stock! Available stock: {$stok_obat['stok']}'); window.location='detail_penjualan.php?id=$id_penjualan';</script>";
+      if ($stok_obat['jumlah'] < $jumlah_barang) {
+            echo "<script>alert('Insufficient stock! Available stock: {$stok_obat['jumlah']}'); window.location='detail_penjualan.php?id=$id_penjualan';</script>";
             exit;
       }
 
@@ -104,7 +108,7 @@ if (isset($_POST['update_detail'])) {
 
       $query_update = "UPDATE detail_penjualan SET id_obat = $1, jumlah_barang = $2, total_biaya = $3 WHERE id_penjualan = $4 AND id_obat = $5";
 
-      $result_update = pg_query_params($conn, $query_update, array($id_obat_baru,      $jumlah_baru, $total_biaya_baru, $id_penjualan, $id_obat_lama));
+      $result_update = pg_query_params($conn, $query_update, array($id_obat_baru, $jumlah_baru, $total_biaya_baru, $id_penjualan, $id_obat_lama));
 
       if ($result_update) {
             echo "<script>alert('Update successful! Stock automatically adjusted.'); window.location='detail_penjualan.php?id=$id_penjualan';</script>";
@@ -137,6 +141,28 @@ $q_obat = pg_query($conn, "SELECT id, nama FROM obat ORDER BY nama");
                   Date & Time: <?= $transaksi['tanggal_waktu'] ?>
             </div>
 
+            <?php
+            $expired = pg_query(
+                  $conn,
+                  "SELECT id, nama FROM view_status_obat WHERE status_obat = 'EXPIRED'"
+            );
+            $near_expired = pg_query(
+                  $conn,
+                  "SELECT id, nama FROM view_status_obat WHERE status_obat = 'NEAR_EXPIRED'"
+            );
+            ?>
+
+            <?php if (pg_num_rows($expired) > 0): ?>
+                  <div style="background:#ffe5e5; padding:10px; margin-bottom:15px; border-left:5px solid red;">
+                        ⚠️ <strong><?= pg_num_rows($expired) ?></strong> drug(s) have <strong>EXPIRED</strong> and cannot be sold.
+                  </div>
+            <?php endif; ?>
+
+            <?php if (pg_num_rows($near_expired) > 0): ?>
+                  <div style="background:#fff3cd; padding:10px; margin-bottom:15px; border-left:5px solid orange;">
+                        ⏳ <strong><?= pg_num_rows($near_expired) ?></strong> drug(s) are <strong>NEAR EXPIRED</strong>.
+                  </div>
+            <?php endif; ?>
 
             <h2>Add Sales Data</h2>
             <div class="detail-form-box">
@@ -146,8 +172,15 @@ $q_obat = pg_query($conn, "SELECT id, nama FROM obat ORDER BY nama");
                                     <label>Drug:</label>
                                     <select name="id_obat" required>
                                           <option value="">-- choose a drug --</option>
-                                          <?php while ($o = pg_fetch_assoc($q_obat)): ?>
-                                                <option value="<?= $o['id'] ?>"><?= $o['nama'] ?></option>
+                                          <?php
+                                          $q_obat2 = pg_query(
+                                                $conn,
+                                                "SELECT id, nama, status_obat FROM view_status_obat WHERE status_obat != 'EXPIRED' ORDER BY nama"
+                                          );
+                                          while ($o = pg_fetch_assoc($q_obat2)): ?>
+                                                <option value="<?= $o['id'] ?>">
+                                                      <?= $o['nama'] ?>
+                                                </option>
                                           <?php endwhile; ?>
                                     </select>
                               </div>
@@ -175,7 +208,10 @@ $q_obat = pg_query($conn, "SELECT id, nama FROM obat ORDER BY nama");
                                     <select name="id_obat_baru" required>
                                           <?php
                                           // Query daftar obat untuk dropdown
-                                          $q_obat2 = pg_query($conn, "SELECT id, nama FROM obat ORDER BY nama");
+                                          $q_obat2 = pg_query(
+                                                $conn,
+                                                "SELECT id, nama, status_obat FROM view_status_obat WHERE status_obat != 'EXPIRED' ORDER BY nama"
+                                          );
                                           while ($o = pg_fetch_assoc($q_obat2)): ?>
                                                 <option value="<?= $o['id'] ?>"
                                                       <?= ($o['id'] == $edit_detail_data['id_obat']) ? "selected" : "" ?>>
